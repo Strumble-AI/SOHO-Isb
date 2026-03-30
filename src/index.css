@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Inter:wght@100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+  
+  --color-soho-black: #0d0d0d;
+  --color-soho-gold: #c8963e;
+  --color-soho-jade: #3a7d5a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-soho-black text-white font-sans;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-gradient {
+  background: radial-gradient(circle at center, rgba(200, 150, 62, 0.15) 0%, transparent 70%);
+  animation: pulse 8s infinite alternate;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.5; transform: scale(1); }
+  100% { opacity: 0.8; transform: scale(1.1); }
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(200, 150, 62, 0.1);
+}
+
+.gold-hover:hover {
+  @apply text-soho-gold transition-colors duration-300;
+}
+
+.btn-gold {
+  @apply bg-soho-gold text-soho-black font-bold py-3 px-8 rounded-none uppercase tracking-widest hover:bg-white transition-all duration-300;
+}
+
+.btn-outline {
+  @apply border border-soho-gold text-soho-gold font-bold py-3 px-8 rounded-none uppercase tracking-widest hover:bg-soho-gold hover:text-soho-black transition-all duration-300;
+}
