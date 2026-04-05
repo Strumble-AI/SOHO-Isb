@@ -21,6 +21,7 @@ import {
   X
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
+import { Analytics } from '@vercel/analytics/react';
 
 export default function App() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -476,6 +477,7 @@ export default function App() {
       >
         <MessageCircle size={28} />
       </a>
+      <Analytics />
     </div>
   );
 }
